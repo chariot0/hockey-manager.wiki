@@ -4,15 +4,17 @@ All tests in the match are done by rolling a d100 (picking a random integer from
 
 Each side has a chance to roll a critical success (critical) or critical failure (fumble).  A roll of 1 or 2 will result in a critical success and a 99 or 100 will result in a fumble.
 
-Each test below describes the outcome of success failure, criticals and fumbles.
+Each test below describes the outcome of success, criticals and fumbles.
 
 Every test will result a winner (None, Defender, Attacker), whether the winner had a critical (True/False) and whether the loser had a fumble (True/False).  Fumble's will only be counted if the opponent won the test.  If there is no winner, but one side fumbled, we just consider the contest to have no winner and ignore the fumble.
+
+I have also added a note as to which attribute will be used, but this is not implemented yet.
 
 ### Face-Off
 
 A face-off will occur when the puck is not in play.  If there is no zone defined then it is a center-ice face off.  Otherwise the zone will be one of the two ends of the ice (1 or 4).
 
-**Attribute**: Face-off
+**Attribute**: Center's Face-off
 
 **Results**: The winner gets possession of the puck and becomes the attacker.  For center-ice face-offs, the winner gets possession of the puck in their defensive-side neutral zone. If there is no winner, the puck is loose.
 
@@ -26,7 +28,7 @@ A face-off will occur when the puck is not in play.  If there is no zone defined
 
 A reclaiming-the-puck test will occur when the puck is in-play but no one is in possession of the puck.
 
-**Attribute**: Team Offensive 
+**Attribute**: Line-up Average Offensive 
 
 **Results**: The winner gets possession of the puck in the current zone and becomes the attacker. If there is no winner, the puck stays loose.
 
@@ -40,6 +42,8 @@ A reclaiming-the-puck test will occur when the puck is in-play but no one is in 
 
 A moving-the-puck test will occur when the puck is in-play, one team has possession of the puck (the attacker), and the attacker is not in the attacking zone.
 
+**Attributed Used**: Line-up Average Offensive vs Line-up Average Defensive
+
 **Results**: If the attacker wins, they move forward one zone.
 
 **Fumble**: If the defender fumbles, the attacker gets a breakaway (see below).  If the attacker fumbles, the defender takes possession of the puck and gets a breakaway (see below).
@@ -51,6 +55,8 @@ A moving-the-puck test will occur when the puck is in-play, one team has possess
 ### Securing a shot
 
 A securing-a-shot test will occur when the puck is in-play, one team has possession of the puck (the attacker), and the attacker is in the attacking zone, and hasn't already secured a shot.
+
+**Attributed Used**: Line-up Average Offensive vs Line-up Average Defensive
 
 **Results**: If the attacker wins, they have secured a shot.
 
@@ -64,11 +70,20 @@ A securing-a-shot test will occur when the puck is in-play, one team has possess
 
 A taking-a-shot test will occur when the attacking team has secured a shot.
 
-**Results**: If the attacker wins, they have scored a goal.  
+**Attributed Used**: Line-up Offensive vs Goalie Blocking
+
+**Results**: If the attacker wins, they have scored a goal, otherwise the puck is loose.
 
 **Fumble**: If the attacker fumbles the defenders takes possession of the puck and moves forward one zone.
 
-**Critical**: 
+**Critical**: If the defender rolls a critical the defenders get the puck.
 
+### Taking a shot (update)
+
+*This is an idea for a future update*
+
+For this test we should instead roll to see if the attacker can get a shot on the goal.  If they succeed we count it as a shot on goal.  A critical will mean the goalie will have a harder time of blocking.  If the attacker fumbles, the defending team gets the puck. On just a straight failure, the puck is loose. 
+
+If the attacker gets a shot on goal we have the goalie roll a test.  If the goalie fails, the attacker scores a goal.  If the goalie succeeds the shot is blocked and the puck is loose.  If the goalie rolls a critical the defenders take possession of the puck.
 
 

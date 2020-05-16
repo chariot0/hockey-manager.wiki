@@ -80,10 +80,26 @@ A taking-a-shot test will occur when the attacking team has secured a shot.
 
 ### Taking a shot (update)
 
-*This is an idea for a future update*
+The taking a shot test is handled differently.  Instead of comparing offense and defense skill rolls the shooter will perform a skill test first and if he succeeds the goalie will roll a skill test to block.  If the shooter succeeds the goalie will still need to have a final result that is higher than the shooter to have blocked the shot.
 
-For this test we should instead roll to see if the attacker can get a shot on the goal.  If they succeed we count it as a shot on goal.  A critical will mean the goalie will have a harder time of blocking.  If the attacker fumbles, the defending team gets the puck. On just a straight failure, the puck is loose. 
+**Attribute Used**: Shooting
 
-If the attacker gets a shot on goal we have the goalie roll a test.  If the goalie fails, the attacker scores a goal.  If the goalie succeeds the shot is blocked and the puck is loose.  If the goalie rolls a critical the defenders take possession of the puck.
+**Results**: From worst to best
+
+On a fumble, the defensive team gets the puck and moves forward one zone.
+
+On a miss, the puck is shot wide and is now loose.
+
+On a success or critical success, the puck is shot on goal.
+
+**Attribute Used**: Blocking
+
+**Results**: From worst to best
+
+On a fumble or a miss the shooter has scored a goal.
+
+On a success the goalie blocks the shot.  If the success is by 25 or more, defense takes possession of the puck.
+
+A critical success automatically results in a block unless the shooter also rolled a critical.
 
 
